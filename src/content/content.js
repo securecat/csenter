@@ -47,9 +47,11 @@
     if (h === 'www.google.com') return 'google';
     if (h === 'notebook.google.com') return 'notebook';
     // copilot.cloud.microsoft は Microsoft 365 Copilot のアプリで、チャット以外の入力欄も
-    // あるため、チャット欄（Lexicalエディタ）のIDで限定する
+    // あるため、チャット欄（Lexicalエディタ）に限定する。チャット欄は data-chat-input-root の
+    // 要素の内側にある（以前はIDで見分けていたが、IDが付かなくなったので両方で判定する）
     if (h === 'copilot.cloud.microsoft') {
       if (target.id === 'm365-chat-editor-target-element') return 'copilot';
+      if (target.closest('[data-chat-input-root]')) return 'copilot';
       return null;
     }
     // GitHubはIssue・PRのコメント欄などを除外するため、Copilotのページと、
