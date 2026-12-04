@@ -42,7 +42,13 @@
   function getCurrentService(target) {
     const h = location.hostname;
     if (h === 'claude.ai') return 'claude';
-    if (h === 'chatgpt.com') return 'chatgpt';
+    // ChatGPTの発言の編集欄は、Enter単体で改行・Ctrl+Enterで送信と、通常の入力欄と
+    // キーの意味が逆なので対象外にする。編集欄は会話中の発言（data-content-search-unit-key）
+    // の内側にあり、通常の入力欄はその外にあるので、それで見分ける
+    if (h === 'chatgpt.com') {
+      if (target.closest('[data-content-search-unit-key]')) return null;
+      return 'chatgpt';
+    }
     if (h === 'gemini.google.com') return 'gemini';
     if (h === 'www.google.com') return 'google';
     if (h === 'notebook.google.com') return 'notebook';
