@@ -42,13 +42,7 @@
   function getCurrentService(target) {
     const h = location.hostname;
     if (h === 'claude.ai') return 'claude';
-    // ChatGPTの発言の編集欄は、Enter単体で改行・Ctrl+Enterで送信と、通常の入力欄と
-    // キーの意味が逆なので対象外にする。編集欄は会話中の発言（data-content-search-unit-key）
-    // の内側にあり、通常の入力欄はその外にあるので、それで見分ける
-    if (h === 'chatgpt.com') {
-      if (target.closest('[data-content-search-unit-key]')) return null;
-      return 'chatgpt';
-    }
+    if (h === 'chatgpt.com') return 'chatgpt';
     if (h === 'gemini.google.com') return 'gemini';
     if (h === 'www.google.com') return 'google';
     if (h === 'notebook.google.com') return 'notebook';
@@ -108,6 +102,30 @@
     return false;
   }
 
+  // ChatGPTの発言の編集欄。会話中の発言（data-content-search-unit-key）の内側にあり、
+  // 通常の入力欄はその外にあるので、それで見分ける
+  function isChatGptEditField(target) {
+    return !!target.closest('[data-content-search-unit-key]');
+  }
+
+  // ChatGPTの編集欄は、Enter単体で改行・Ctrl（macOSではCommand）+Enterで送信と、
+  // 通常の入力欄とキーの意味が逆なので、Enterを作り直して送る方式は使えない。
+  // 送信は編集欄の送信ボタンを押して行い、改行は編集欄本来のEnter単体に任せる
+  function handleChatGptEditField(e) {
+    if (isSendKey(e)) {
+      const submitButton = e.target.closest('form')?.querySelector('button[type="submit"]');
+      if (!submitButton) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      submitButton.click();
+    } else if (isNewlineKey(e) && (e.ctrlKey || e.metaKey)) {
+      // 送信キーに設定していない Ctrl/Command+Enter は、編集欄本来では送信になるので改行に置き換える
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      fireEnter(e.target);
+    }
+  }
+
   function isSendKey(e) {
     if (e.key !== 'Enter') return false;
     if (isDefaultModifiers(currentModifiers)) return false;
@@ -159,6 +177,11 @@
 
     // comboboxロール（検索窓・コマンドパレットなど）は除外
     if (e.target.getAttribute('role') === 'combobox') return;
+
+    if (service === 'chatgpt' && isChatGptEditField(e.target)) {
+      handleChatGptEditField(e);
+      return;
+    }
 
     // stopImmediatePropagation で、同じ document に登録された他のリスナーも止める。
     // CSEnter が2つ（ストア版と開発版など）有効になっていると、stopPropagation では
