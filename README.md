@@ -51,11 +51,12 @@ Enter key presses during IME composition (e.g. Japanese input) are ignored and p
 
 ## Changelog
 
-### v1.11.0 — 2026-11-24
+### v1.11.1 — 2026-12-05
 
-#### Added
+#### Fixed
 
-- Add support for Venice (venice.ai)
+- Fix Ctrl+Enter (Command+Enter on macOS) not sending the message in the ChatGPT message edit field. The edit field now also sends with the send key set in CSEnter
+- Fix CSEnter not working in the Microsoft Copilot chat input after a change to the Copilot page
 
 See [CHANGELOG.md](CHANGELOG.md) for full history.
 
@@ -114,10 +115,11 @@ https://chromewebstore.google.com/detail/csenter-for-ai-chat/glkdanbnmpbdmljmcgl
 
 ## 更新履歴
 
-### v1.11.0 — 2026-11-24
+### v1.11.1 — 2026-12-05
 
-#### 追加
+#### 修正
 
-- Venice（venice.ai）に対応
+- ChatGPT の送信済みメッセージの編集欄で、Ctrl+Enter（macOS では Command+Enter）で送信できなくなっていた問題を修正。編集欄でも、CSEnter で設定した送信キーで送信できるようにした
+- Copilot のページの変更により、Microsoft Copilot の入力欄で CSEnter が効かなくなっていた問題を修正
 
 全履歴は [CHANGELOG.md](CHANGELOG.md) を参照。

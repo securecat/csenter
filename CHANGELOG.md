@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.11.1] - 2026-12-05
+
+### Fixed
+
+- Fix Ctrl+Enter (Command+Enter on macOS) not sending the message in the ChatGPT message edit field. The edit field now also sends with the send key set in CSEnter
+- Fix CSEnter not working in the Microsoft Copilot chat input after a change to the Copilot page
+
 ## [1.11.0] - 2026-11-24
 
 ### Added
@@ -166,6 +173,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ---
 
 # 更新履歴
+
+## [1.11.1] - 2026-12-05
+
+### 修正
+
+- ChatGPT の送信済みメッセージの編集欄で、Ctrl+Enter（macOS では Command+Enter）で送信できなくなっていた問題を修正。編集欄でも、CSEnter で設定した送信キーで送信できるようにした
+- Copilot のページの変更により、Microsoft Copilot の入力欄で CSEnter が効かなくなっていた問題を修正
 
 ## [1.11.0] - 2026-11-24
 
