@@ -1,6 +1,6 @@
 # Accessibility
 
-Last updated: 2026-11-17
+Last updated: 2026-12-05
 
 ## Priorities and Goals
 
@@ -74,7 +74,7 @@ Suggestions about this statement or our approach to accessibility are also welco
 
 # アクセシビリティ
 
-最終更新：2026-11-17
+最終更新：2026-12-05
 
 ## 優先事項と目標
 
