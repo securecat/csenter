@@ -38,6 +38,11 @@
       ],
       "js": ["src/content/content.js"],
       "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "js": ["src/content/gemini-edit-esc.js"],
+      "run_at": "document_idle"
     }
   ],
   "options_page": "src/options/options.html",
