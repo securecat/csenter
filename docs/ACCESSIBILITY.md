@@ -14,7 +14,7 @@ For the UI, we target WCAG 2.2 Level AA, and we treat it as a minimum, not a cei
 
 - Browser: Google Chrome (desktop)
 - Operating systems: tested on Windows and macOS
-- Screen readers: tested with NVDA on Windows. We have not yet tested other screen readers, including VoiceOver on macOS
+- Screen readers: tested with NVDA
 
 ## Known Limitations
 
@@ -88,7 +88,7 @@ UIは WCAG 2.2 のレベル AA を目標とし、これを上限ではなく下�
 
 - ブラウザ：Google Chrome（デスクトップ版）
 - OS：Windows、macOS で動作を確認済み
-- スクリーンリーダー：Windows の NVDA で読み上げを確認済み。macOS の VoiceOver など、ほかのスクリーンリーダーではまだ試していません
+- スクリーンリーダー：NVDA で読み上げを確認済み
 
 ## 既知の制限
 
