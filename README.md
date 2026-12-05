@@ -53,6 +53,10 @@ Enter key presses during IME composition (e.g. Japanese input) are ignored and p
 
 ### v1.11.1 — 2026-12-05
 
+#### Added
+
+- Allow cancelling a message edit in Gemini with the Esc key, which Gemini itself does not support
+
 #### Fixed
 
 - Fix Ctrl+Enter (Command+Enter on macOS) not sending the message in the ChatGPT message edit field. The edit field now also sends with the send key set in CSEnter
@@ -116,6 +120,10 @@ https://chromewebstore.google.com/detail/csenter-for-ai-chat/glkdanbnmpbdmljmcgl
 ## 更新履歴
 
 ### v1.11.1 — 2026-12-05
+
+#### 追加
+
+- Gemini の送信済みメッセージの編集欄で、Esc キーで編集をキャンセルできるようにした（Gemini 自体は Esc に対応していない）
 
 #### 修正
 
